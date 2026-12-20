@@ -82,6 +82,9 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .nin{width:100%;max-width:340px;font-size:2.2rem;text-align:center;min-height:64px;letter-spacing:.04em}
 .fix{margin-top:16px;border:3px solid var(--pet);background:#e7f5ef;border-radius:6px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 .fix .hint{margin:0}
+.dot{color:#c8c8c8;font-weight:400}
+.un{font-size:.42em;font-weight:700;color:var(--mute)}
+.un2{font-size:1.4rem;font-weight:700;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -100,7 +103,7 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 <script>
 const U=["nul","één","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf","twaalf","dertien","veertien","vijftien","zestien","zeventien","achttien","negentien"];
 const T=["","","twintig","dertig","veertig","vijftig","zestig","zeventig","tachtig","negentig"];
-const DESC=["1 – 12","1 – 31","1 – 100","1 – 1.000","1 – 1.000.000","1.000.000 – 100.000.000"];
+const DESC=["1 – 12","1 – 31","1 – 100","1 – 1.000","1 – 1.000.000","1.000.000 – 100.000.000 · 12,75"];
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],$=id=>document.getElementById(id);
 function w99(n,c){if(n<20)return n==1&&c?"een":U[n];const t=(n/10)|0,u=n%10;if(!u)return T[t];return (u==1?"een":U[u])+(u==2||u==3?"ën":"en")+T[t]}
 function w999(n,c){const h=(n/100)|0,r=n%100;if(!h)return w99(r,c);return (h==1?"honderd":U[h]+"honderd")+(r?w99(r,1):"")}
@@ -109,7 +112,13 @@ function parts(n){const mi=(n/1e6)|0,th=((n%1e6)/1000)|0,r=n%1000,a=[];
  if(th)a.push(th==1?"duizend":w999(th,1)+"duizend");
  if(r)a.push(w999(r,!!(mi||th)));
  return a}
-const words=n=>parts(n).join(" "),spoken=n=>parts(n).join(", ");
+const words=n=>parts(n).join(" ");
+const decW=d=>d.length==1?U[+d]:d[0]=="0"?"nul "+U[+d[1]]:w99(+d);
+function spoken(x){if(x.dec===undefined)return parts(x.n).join(", ");return (x.i==1?"één":w999(x.i))+", komma, "+decW(x.dec)}
+const fmtH=n=>fmt(n).replace(/\./g,'<span class="dot">.</span>');
+function bigHtml(x,c){if(x.dec!==undefined)return `<div class="big" style="font-size:${c?4.4:3.8}rem">${x.i},${x.dec}</div>`;
+ const len=fmt(x.n).length,z=c?(len>9?2.8:len>6?3.6:4.4):(len>9?2.6:len>6?3.2:3.8);return `<div class="big" style="font-size:${z}rem">${fmtH(x.n)}</div>`}
+const key=x=>x.dec!==undefined?x.i+","+x.dec:x.n;
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
 const MOUTH='<svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M2 14C9 5 15 6 20 8c5-2 11-3 18 6-7 9-13 12-18 12S9 23 2 14z" fill="#e06025"/><path d="M3 14c11 3 25 3 34 0" stroke="#fff" stroke-width="2" fill="none"/></svg>';
 const MIC='<svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
@@ -130,17 +139,20 @@ function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)ret
 function fx(ok,el){if(el){el.classList.remove("pop","shake");void el.offsetWidth;el.classList.add(ok?"pop":"shake")}if(ok)confetti()}
 function speak(txt,cb){try{const sp=speechSynthesis;sp.cancel();const u=new SpeechSynthesisUtterance(txt),vs=sp.getVoices();
  const v=vs.find(v=>/^nl[-_]BE/i.test(v.lang))||vs.find(v=>/^nl/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}else u.lang="nl-BE";u.rate=.5;if(cb){u.onend=cb;u.onerror=cb}sp.speak(u)}catch(e){cb&&cb()}}
-function g1(){const r=Math.random();
+function g0(){const r=Math.random();
  if(lvl==1)return 1+rnd(12);if(lvl==2)return 1+rnd(31);if(lvl==3)return 1+rnd(100);
  if(lvl==4)return r<.2?1+rnd(99):100+rnd(901);
  if(lvl==5)return r<.15?1+rnd(999):r<.4?1000+rnd(9000):r<.7?10000+rnd(90000):100000+rnd(900001);
  return (r<.5?1+rnd(20):21+rnd(80))*1e6}
-function gen(){let n;do{n=g1()}while(n===last);return last=n}
+function g1(){if(lvl<6)return {n:g0()};const r=Math.random();
+ if(r<.5)return {n:(Math.random()<.6?1+rnd(20):21+rnd(79))*1e6};
+ const q=Math.random(),i=q<.1?0:q<.4?1+rnd(20):q<.7?21+rnd(79):100+rnd(900);
+ return {i,dec:Math.random()<.4?String(1+rnd(9)):rnd(10)+""+(1+rnd(9))}}
+function gen(){let x;do{x=g1()}while(last&&key(x)==key(last));return last=x}
 function finish(ok,extra,el){done=true;total++;if(ok)good++;const fb=$("fb");fb.className="fb "+(ok?"ok":"no");
  fb.textContent=ok?"\u2713 Juist.":"Niet juist. "+(extra||"");beep(ok);fx(ok,el);score();$("next").classList.remove("hide");$("next").focus()}
 function addChk(o,fn){const b=document.createElement("button");b.className="act";b.textContent="Controleer";b.onclick=()=>{if(!done)fn(b)};o.appendChild(b);return b}
-function lezen(n){const f=fmt(n),len=f.length;
- $("q").innerHTML=`<div class="big" style="font-size:${len>9?2.6:len>6?3.2:3.8}rem">${f}</div>`;
+function lezen(n){$("q").innerHTML=bigHtml(n);
  $("ask").textContent="Lees het getal.";const o=$("opts");
  o.innerHTML=`<div class="rec"><button class="rb" id="rb" aria-label="Opnemen">${REC}</button><div class="hint" id="rl">Opnemen</div></div><div id="rr"></div><div class="two" id="rp" style="margin-top:12px"></div>`;
  const rb=$("rb"),rl=$("rl");let url=null;
@@ -157,14 +169,14 @@ function lezen(n){const f=fmt(n),len=f.length;
    mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearTimeout(R.t);ui(false);if(!ch.length)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||"audio/mp4"}));ctl()};
    mr.start();ui(true);R.t=setTimeout(()=>{if(mr.state=="recording")mr.stop()},10000)}
   catch(e){$("fb").className="fb no";$("fb").textContent="Microfoon niet beschikbaar."}}}
-function schrijven(n){$("q").innerHTML=`<button class="act sec" id="pl" aria-label="Luister">${MOUTH}Luister</button>`;
+function schrijven(n){const dc=n.dec!==undefined;$("q").innerHTML=`<button class="act sec" id="pl" aria-label="Luister">${MOUTH}Luister</button>`;
  $("pl").onclick=()=>speak(spoken(n));setTimeout(()=>speak(spoken(n)),150);
  $("ask").textContent="Schrijf het getal.";const o=$("opts");
- o.innerHTML=`<div style="display:flex;justify-content:center"><input id="nin" class="nin" inputmode="numeric" autocomplete="off" aria-label="Getal"></div>`;
- const c=addChk(o,b=>{const v=$("nin").value.replace(/\D/g,"");if(!v){$("fb").className="fb no";$("fb").textContent="Vul een getal in.";return}
-  b.classList.add("hide");$("nin").disabled=true;const ok=+v===n;finish(ok,"",$("q"));
-  if(!ok){const f=fmt(n),len=f.length,d=document.createElement("div");d.className="fix";
-   d.innerHTML=`<div class="hint">Juist is</div><div class="big" style="font-size:${len>9?2.8:len>6?3.6:4.4}rem">${f}</div><button class="ic" aria-label="Luister">${MOUTH}</button>`;
+ o.innerHTML=`<div style="display:flex;justify-content:center;align-items:center;gap:10px"><input id="nin" class="nin" inputmode="${dc?"decimal":"numeric"}" autocomplete="off" aria-label="Getal"></div>`;
+ const c=addChk(o,b=>{const raw=$("nin").value;if(!/\d/.test(raw)){$("fb").className="fb no";$("fb").textContent="Vul een getal in.";return}
+  const ok=dc?Math.round(parseFloat(raw.replace(/[^\d.,]/g,"").replace(",","."))*100)===Math.round(parseFloat(n.i+"."+n.dec)*100):+raw.replace(/\D/g,"")===n.n;
+  b.classList.add("hide");$("nin").disabled=true;finish(ok,"",$("q"));
+  if(!ok){const d=document.createElement("div");d.className="fix";d.innerHTML=`<div class="hint">Juist is</div>${bigHtml(n,1)}<button class="ic" aria-label="Luister">${MOUTH}</button>`;
    o.appendChild(d);d.querySelector("button").onclick=()=>speak(spoken(n));d.scrollIntoView({block:"nearest",behavior:"smooth"})}});
  $("nin").onkeydown=e=>{if(e.key=="Enter")c.click()}}
 function newQ(){stopRec();done=false;const n=gen();$("fb").textContent="";$("fb").className="fb";$("next").classList.add("hide");$("opts").innerHTML="";
@@ -172,7 +184,7 @@ function newQ(){stopRec();done=false;const n=gen();$("fb").textContent="";$("fb"
 function score(){$("score").textContent=total?`Juist: ${good} van ${total}`:""}
 function setState(l,m){lvl=l;mode=m;good=0;total=0;last=null;save();
  [...$("lv").children].forEach((b,i)=>b.setAttribute("aria-pressed",i+1==lvl));
- [...$("md").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==mode));$("desc").textContent=DESC[lvl-1];newQ()}
+ [...$("md").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==mode));$("desc").innerHTML=DESC[lvl-1].replace(/(\d)\.(?=\d{3})/g,'$1<span class="dot">.</span>');newQ()}
 for(let i=1;i<=6;i++){const b=document.createElement("button");b.textContent=i;b.setAttribute("aria-label","Niveau "+i);b.onclick=()=>setState(i,mode);$("lv").appendChild(b)}
 [...$("md").children].forEach(b=>b.onclick=()=>setState(lvl,b.dataset.m));
 $("next").onclick=newQ;
