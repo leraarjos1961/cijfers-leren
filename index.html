@@ -205,7 +205,7 @@ function speak(txt,cb){try{const sp=speechSynthesis;sp.cancel();const u=new Spee
 function g0(){const r=Math.random();
  if(lvl==1)return rnd(13);if(lvl==2)return rnd(32);if(lvl==3)return 10+rnd(91);
  if(lvl==4)return 101+rnd(900);
- if(lvl==5)return 1001+rnd(999000);
+ if(lvl==5){const d=pick([4,5,6]);return d==4?1001+rnd(8999):d==5?1e4+rnd(9e4):1e5+rnd(9e5)}
  return (r<.5?1+rnd(20):21+rnd(80))*1e6}
 function g1(){if(lvl<6)return {n:g0()};const r=Math.random();
  if(r<.5)return {n:(Math.random()<.6?1+rnd(20):21+rnd(79))*1e6};
