@@ -16,19 +16,19 @@
 :root{color-scheme:light;--ink:#333;--mute:#666;--line:#ccc;--pet:#056181;--teal:#09b9bb;--mint:#82ccb1;--or:#e06025;--peach:#f6d2c0;box-sizing:border-box}
 *,*:before,*:after{box-sizing:inherit}
 html,body{margin:0;background:#fff;color:var(--ink);font:20px/1.45 Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
-body{padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px)}
+body{padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 12px)}
 main{max-width:520px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--teal);margin:18px 0 16px;padding-bottom:8px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--teal);margin:10px 0 10px;padding-bottom:6px}
 h1{font-size:1.3rem;font-weight:700;color:var(--pet);margin:0}
-.seg{display:flex;gap:8px;margin:0 0 8px}
-.seg button{flex:1;min-height:48px;border:1px solid var(--pet);background:#fff;color:var(--pet);border-radius:6px;font:inherit;font-weight:700}
+.seg{display:flex;gap:6px;margin:0 0 6px}
+.seg button{flex:1;min-height:40px;border:1px solid var(--pet);background:#fff;color:var(--pet);border-radius:6px;font:inherit;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--pet);color:#fff}
-.desc{color:var(--mute);font-size:.95rem;margin:8px 0 4px;min-height:1.4em}
-.score{color:var(--mute);font-size:.95rem;margin:0 0 8px;min-height:1.4em}
-.q{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px;text-align:center;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.desc{color:var(--mute);font-size:.9rem;margin:4px 0 2px;min-height:1.2em}
+.score{color:var(--mute);font-size:.9rem;margin:0 0 6px;min-height:1.2em}
+.q{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;text-align:center;min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .q svg{width:200px;height:200px}
 .dig{font-size:3.4rem;font-weight:700;color:var(--pet);font-variant-numeric:tabular-nums}
-.ask{margin:20px 0 10px;font-weight:700;color:var(--pet)}
+.ask{margin:10px 0 6px;font-weight:700;color:var(--pet)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt{min-height:84px;border:1px solid var(--pet);background:#fff;color:var(--ink);border-radius:6px;font:inherit;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center}
 .opt svg{width:110px;height:110px}
@@ -36,10 +36,11 @@ h1{font-size:1.3rem;font-weight:700;color:var(--pet);margin:0}
 .opt.ok,.good{border:3px solid var(--pet);background:#e7f5ef}
 .opt.no{border:3px solid var(--or);background:#fcebe2}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.act{min-height:52px;width:100%;margin-top:16px;border:0;border-radius:6px;background:var(--pet);color:#fff;font:inherit;font-weight:700}
+.act{min-height:46px;width:100%;margin-top:10px;border:0;border-radius:6px;background:var(--pet);color:#fff;font:inherit;font-weight:700}
+.act.chk{background:var(--mint);color:#1f3d32;border:1px solid #5aa88d}
 .act.sec{background:#fff;color:var(--pet);border:1px solid var(--pet);margin:0;width:auto;padding:0 20px}
 .link{background:none;border:0;color:var(--pet);font:inherit;text-decoration:underline;min-height:44px}
-.fb{min-height:1.5em;margin:14px 0 0;font-weight:700}
+.fb{min-height:1.3em;margin:8px 0 0;font-weight:700}
 .fb.ok{color:var(--pet)}.fb.no{color:#b34a14}
 .hide{display:none}
 .say{font-size:1.2rem}
@@ -72,16 +73,16 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .two{display:flex;gap:10px;justify-content:center}
 .ic{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:62px;border:1px solid var(--pet);border-radius:6px;background:#fff;color:var(--pet);padding:0 12px}
 .ic:disabled{opacity:.45}
-.rec{display:flex;flex-direction:column;align-items:center;gap:4px}
+.rec{display:flex;flex-direction:column;align-items:center;gap:2px}
 .rb{border:0;background:none;padding:0}
-.rb svg{width:84px;height:84px}
+.rb svg{width:64px;height:64px}
 .rb.on svg{animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.45}}
 @media(prefers-reduced-motion:reduce){.rb.on svg{animation:none}}
 .big{font-weight:700;color:var(--pet);font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1.1}
-.nin{width:100%;max-width:340px;font-size:2.2rem;text-align:center;min-height:64px;letter-spacing:.04em}
-.fix{margin-top:16px;border:3px solid var(--pet);background:#e7f5ef;border-radius:6px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
-.fix .hint{margin:0}
+.nin{width:100%;max-width:340px;font-size:1.9rem;text-align:center;min-height:50px;letter-spacing:.04em}
+.fix{margin-top:8px;border:2px solid #1b6b43;background:#eef8f2;border-radius:6px;padding:8px 12px;text-align:center;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;color:#1b6b43}
+.fix .hint{margin:0;color:#1b6b43;font-size:.85rem}
 .dot{color:#c8c8c8;font-weight:400}
 .un{font-size:.42em;font-weight:700;color:var(--mute)}
 .un2{font-size:1.4rem;font-weight:700;color:var(--mute)}
@@ -119,7 +120,7 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .desc:empty{display:none}
 .fix{grid-column:1/-1}
 .fix svg.cl,.q .fix svg.cl{width:200px;height:200px}
-.fix .big{line-height:1.15}
+.fix .big{line-height:1.05;color:#1b6b43;font-size:1.45rem!important}
 .hw{display:flex;align-items:center;justify-content:center;gap:8px}
 .hw .q{flex:1;padding:10px}
 .arw{width:56px;height:56px;border-radius:50%;border:0;background:var(--pet);color:#fff;flex:none;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -127,7 +128,8 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .arw:active{background:#04445a}
 .pt{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 2px;color:var(--pet);font-weight:700;font-size:1.35rem}
 .pt svg{width:38px;height:54px;flex:none}
-.ill{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0}
+#start{display:flex;flex-direction:column;min-height:calc(100dvh - 188px)}
+.ill{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 0;margin-bottom:auto}
 .ill svg.cl{width:170px;height:170px}
 .dgt{background:#056181;color:#fff;font-size:2.6rem;font-weight:700;padding:14px 20px;border-radius:12px;font-variant-numeric:tabular-nums}
 .tiles{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}
@@ -138,23 +140,29 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 @media(max-width:430px){.hr .shp{display:none}}
 
 .ill img.ico{width:170px;height:170px;border-radius:34px;display:block}
-.fbk img.fbimg{height:auto;border-radius:0;max-width:100%}
+.fbk img.fbmail{height:12px;width:auto;display:block;opacity:.92}
+
+.fbkw{margin-top:auto;padding-top:24px;padding-bottom:6px;display:flex;justify-content:center}
+.fbk{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:2px 0}
+.fbk img.fbav{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
+.fbk .fbm{color:#d2d2d2}
 </style>
 </head>
 <body>
 <main>
 <header><h1>cijfers leren</h1><div class="hr"><button class="snd" id="hm" aria-label="startscherm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button><button class="snd" id="sb" aria-label="geluidjes bij juist en fout antwoord"></button><svg class="shp" width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="none" stroke="#09b9bb" stroke-width="5"/><rect x="26" y="5" width="14" height="14" fill="#056181"/><path d="M46 20a9 9 0 0 1 18 0z" fill="#e06025"/></svg></div></header>
 <div class="menu" id="md"></div>
-<div id="start"><div class="pt"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4L5 24h10v28h10V24h10z" fill="#82ccb1" stroke="#82ccb1" stroke-width="4" stroke-linejoin="round"/></svg><span>kies je oefening</span></div><div class="ill" id="ill"><img class="ico" src="icon-512.png" alt=""></div><div class="fbkw"><a class="fbk" href="mailto:leraarjos1961@gmail.com?subject=feedback%20cijfers%20leren" aria-label="feedback sturen"><img class="fbimg" src="feedback.png" alt="feedback? mail: leraarjos1961@gmail.com" style="width:328px"></a></div></div>
+<div id="start"><div class="pt"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4L5 24h10v28h10V24h10z" fill="#82ccb1" stroke="#82ccb1" stroke-width="4" stroke-linejoin="round"/></svg><span>kies je oefening</span></div><div class="ill" id="ill"><img class="ico" src="icon-512.png" alt=""></div><div class="fbkw"><a class="fbk" href="mailto:leraarjos1961@gmail.com?subject=feedback%20cijfers%20leren" aria-label="feedback sturen"><img class="fbav" src="avatar-mono.png" alt="" width="30" height="30"><img class="fbmail" src="email-fbk.png" alt="leraarjos1961@gmail.com"></a></div></div>
 <div id="ex" class="hide"><div class="seg" id="lv" role="group" aria-label="niveau"></div><p class="desc" id="desc"></p><p class="score" id="score"></p><div class="q" id="q"></div><p class="ask" id="ask"></p><div id="opts"></div><p class="fb" id="fb" aria-live="polite"></p><button class="act hide" id="next">volgende</button></div>
 </main>
 <script>
 const U=["nul","één","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf","twaalf","dertien","veertien","vijftien","zestien","zeventien","achttien","negentien"];
 const T=["","","twintig","dertig","veertig","vijftig","zestig","zeventig","tachtig","negentig"];
-const DESC=["1 – 12","1 – 31","1 – 100","1 – 1.000","1 – 1.000.000","1.000.000 – 100.000.000 · 12,75"];
+const DESC=["0 – 12","0 – 31","10 – 100","101 – 1.000","1.001 – 1.000.000","1.000.000 – 100.000.000 · 12,75"];
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],$=id=>document.getElementById(id);
 function w99(n,c){if(n<20)return n==1&&c?"een":U[n];const t=(n/10)|0,u=n%10;if(!u)return T[t];return (u==1?"een":U[u])+(u==2||u==3?"ën":"en")+T[t]}
-function w999(n,c){const h=(n/100)|0,r=n%100;if(!h)return w99(r,c);return (h==1?"honderd":U[h]+"honderd")+(r?w99(r,1):"")}
+function w999(n,c){const h=(n/100)|0,r=n%100;if(!h)return w99(r,c);const hp=h==1?"honderd":U[h]+"honderd";
+ if(!r)return hp;return hp+(r<10?" en "+w99(r,1):w99(r,1))}
 function parts(n){const mi=(n/1e6)|0,th=((n%1e6)/1000)|0,r=n%1000,a=[];
  if(mi)a.push((mi==1?"één":w999(mi))+" miljoen");
  if(th)a.push(th==1?"duizend":w999(th,1)+"duizend");
@@ -162,10 +170,16 @@ function parts(n){const mi=(n/1e6)|0,th=((n%1e6)/1000)|0,r=n%1000,a=[];
  return a}
 const words=n=>parts(n).join(" ");
 const decW=d=>d.length==1?U[+d]:d[0]=="0"?"nul "+U[+d[1]]:w99(+d);
-function spoken(x){if(x.dec===undefined)return parts(x.n).join(", ");return (x.i==1?"één":w999(x.i))+", komma, "+decW(x.dec)}
+function spoken(x){if(x.dec===undefined){const n=x.n,mi=(n/1e6)|0,th=((n%1e6)/1000)|0,r=n%1000,a=[];
+ if(mi)a.push((mi==1?"één":w999(mi))+" miljoen");
+ if(th)a.push(th==1?"duizend":w999(th,1)+"duizend");
+ if(r){const rp=w999(r,!!(mi||th));
+  if((mi||th)&&r<100&&r>0&&!rp.startsWith("en "))a.push("en "+rp);
+  else a.push(rp)}
+ return a.join(", ")}return (x.i==1?"één":w999(x.i))+", komma, "+decW(x.dec)}
 const fmtH=n=>fmt(n).replace(/\./g,'<span class="dot">.</span>');
-function bigHtml(x,c){if(x.dec!==undefined)return `<div class="big" style="font-size:${c?4.4:3.8}rem">${x.i},${x.dec}</div>`;
- const len=fmt(x.n).length,z=c?(len>9?2.8:len>6?3.6:4.4):(len>9?2.6:len>6?3.2:3.8);return `<div class="big" style="font-size:${z}rem">${fmtH(x.n)}</div>`}
+function bigHtml(x,c){if(x.dec!==undefined)return `<div class="big" style="font-size:${c?1.6:3.1}rem">${x.i},${x.dec}</div>`;
+ const len=fmt(x.n).length,z=c?1.6:(len>9?2.2:len>6?2.6:3.1);return `<div class="big" style="font-size:${z}rem">${fmtH(x.n)}</div>`}
 const key=x=>x.dec!==undefined?x.i+","+x.dec:x.n;
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
 const EAR='<svg class="mi" viewBox="0 0 32 40" aria-hidden="true"><path d="M15 2C7 2 3 8 3 15c0 5 2 7 4 10 2 3 1 8 6 11 4 3 10 0 10-6 0-4-4-5-4-9 0-3 2-4 2-8C21 6 19 2 15 2z" fill="#f4a0b9"/><path d="M14 10c-4 0-6 3-5 7 1 3 3 4 4 7" fill="none" stroke="#dc6a8d" stroke-width="2.6" stroke-linecap="round"/><path d="M26 11q3 5 0 10M29 8q5 8 0 16" fill="none" stroke="#f4a0b9" stroke-width="2.2" stroke-linecap="round"/></svg>';
@@ -188,9 +202,9 @@ function fx(ok,el){if(el){el.classList.remove("pop","shake");void el.offsetWidth
 function speak(txt,cb){try{const sp=speechSynthesis;sp.cancel();const u=new SpeechSynthesisUtterance(txt),vs=sp.getVoices();
  const v=vs.find(v=>/^nl[-_]BE/i.test(v.lang))||vs.find(v=>/^nl/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}else u.lang="nl-BE";u.rate=.5;if(cb){u.onend=cb;u.onerror=cb}sp.speak(u)}catch(e){cb&&cb()}}
 function g0(){const r=Math.random();
- if(lvl==1)return 1+rnd(12);if(lvl==2)return 1+rnd(31);if(lvl==3)return 1+rnd(100);
- if(lvl==4)return r<.2?1+rnd(99):100+rnd(901);
- if(lvl==5)return r<.15?1+rnd(999):r<.4?1000+rnd(9000):r<.7?10000+rnd(90000):100000+rnd(900001);
+ if(lvl==1)return rnd(13);if(lvl==2)return rnd(32);if(lvl==3)return 10+rnd(91);
+ if(lvl==4)return 101+rnd(900);
+ if(lvl==5)return 1001+rnd(999000);
  return (r<.5?1+rnd(20):21+rnd(80))*1e6}
 function g1(){if(lvl<6)return {n:g0()};const r=Math.random();
  if(r<.5)return {n:(Math.random()<.6?1+rnd(20):21+rnd(79))*1e6};
@@ -199,14 +213,14 @@ function g1(){if(lvl<6)return {n:g0()};const r=Math.random();
 function gen(){let x;do{x=g1()}while(last&&key(x)==key(last));return last=x}
 function finish(ok,extra,el){done=true;total++;if(ok)good++;const fb=$("fb");fb.className="fb "+(ok?"ok":"no");
  fb.textContent=ok?"\u2713 Juist.":"Niet juist. "+(extra||"");beep(ok);fx(ok,el);score();$("next").classList.remove("hide");$("next").focus()}
-function addChk(o,fn){const b=document.createElement("button");b.className="act";b.textContent="controleer";b.onclick=()=>{if(!done)fn(b)};o.appendChild(b);return b}
+function addChk(o,fn){const b=document.createElement("button");b.className="act chk";b.textContent="controleer";b.onclick=()=>{if(!done)fn(b)};o.appendChild(b);return b}
 function lezen(n){$("q").innerHTML=bigHtml(n);
  $("ask").textContent="Lees het getal.";const o=$("opts");
  o.innerHTML=`<div class="rec"><button class="rb" id="rb" aria-label="Opnemen">${REC}</button><div class="hint" id="rl">opnemen</div></div><div id="rr"></div><div class="two" id="rp" style="margin-top:12px"></div>`;
  const rb=$("rb"),rl=$("rl");let url=null;
  const ui=on=>{rb.classList.toggle("on",on);rb.innerHTML=on?STOP:REC;rb.setAttribute("aria-label",on?"stop":"opnemen");rl.textContent=on?"stop":"opnemen"};
  const own=()=>{const a=new Audio(url);R.a=a;a.play().catch(()=>{})};
- function ctl(){$("rp").innerHTML="";const b=document.createElement("button");b.className="act";b.textContent="controle";$("rr").innerHTML="";$("rr").appendChild(b);
+ function ctl(){$("rp").innerHTML="";const b=document.createElement("button");b.className="act chk";b.textContent="controle";$("rr").innerHTML="";$("rr").appendChild(b);
   b.onclick=()=>{b.disabled=true;$("fb").textContent="";const a=new Audio(url);R.a=a;
    const fin=()=>{b.disabled=false;$("next").classList.remove("hide");$("rp").innerHTML=`<button class="ic" id="r1" aria-label="Mijn opname">${MIC}</button><button class="ic" id="r2" aria-label="Voorbeeld">${EAR}</button>`;$("r1").onclick=own;$("r2").onclick=()=>speak(spoken(n))};
    a.onended=a.onerror=()=>speak(spoken(n),fin);a.play().catch(()=>speak(spoken(n),fin))}}
@@ -224,7 +238,7 @@ function schrijven(n){const dc=n.dec!==undefined;$("q").innerHTML=`<button class
  const c=addChk(o,b=>{const raw=$("nin").value;if(!/\d/.test(raw)){$("fb").className="fb no";$("fb").textContent="Vul een getal in.";return}
   const ok=dc?Math.round(parseFloat(raw.replace(/[^\d.,]/g,"").replace(",","."))*100)===Math.round(parseFloat(n.i+"."+n.dec)*100):+raw.replace(/\D/g,"")===n.n;
   b.classList.add("hide");$("nin").disabled=true;finish(ok,"",$("q"));
-  if(!ok){const d=document.createElement("div");d.className="fix";d.innerHTML=`<div class="hint">juist is</div>${bigHtml(n,1)}<button class="ic" aria-label="Luister">${EAR}</button>`;
+  if(!ok){const d=document.createElement("div");d.className="fix";d.innerHTML=`<span class="hint">juist is</span>${bigHtml(n,1)}<button class="ic" aria-label="Luister">${EAR}</button>`;
    o.appendChild(d);d.querySelector("button").onclick=()=>speak(spoken(n));d.scrollIntoView({block:"nearest",behavior:"smooth"})}});
  $("nin").onkeydown=e=>{if(e.key=="Enter")c.click()}}
 function showStart(){try{if(typeof stopRec=="function")stopRec();speechSynthesis.cancel()}catch(e){}
