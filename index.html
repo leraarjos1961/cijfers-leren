@@ -2,12 +2,12 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
-<title>cijfers leren</title>
+<title>cijfers</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="cijfers leren">
+<meta name="apple-mobile-web-app-title" content="cijfers">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -219,11 +219,15 @@ h1{margin:0;flex:0 1 auto}
 @media(orientation:landscape) and (min-width:1400px) and (min-height:750px){.wide main{min-height:calc((100dvh - 24px)/1.3)}}
 /* v6: blokjes rechts naast schermicoon */
 @media(max-width:600px){#side{flex-direction:row;align-items:center;gap:4px}#side .shp{width:64px;height:24px}header,.inex header{gap:6px}#chip{flex:0 1 auto;min-width:0;white-space:normal}h1{font-size:1.1rem}}
+/* lange ondertitels volledig tonen op gsm */
+@media(max-width:430px){.inex #side .shp{width:42px;height:16px}.inex #chip{padding:0 5px;gap:4px;font-size:.72rem}.inex #chip svg{width:26px!important}}
+/* zeer smal scherm */
+@media(max-width:340px){.inex #side .shp{display:none}}
 </style>
 </head>
 <body>
 <main>
-<header><button class="snd" id="hm" aria-label="startscherm"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2L1 12h3v10h6v-6h4v6h6V12h3z"/></svg></button><h1>cijfers leren</h1><div id="chip"></div><div id="side"><button type="button" id="fs"></button><button class="snd" id="rot"></button><svg class="shp" width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="none" stroke="#09b9bb" stroke-width="5"/><rect x="26" y="5" width="14" height="14" fill="#056181"/><path d="M46 20a9 9 0 0 1 18 0z" fill="#e06025"/></svg></div></header>
+<header><button class="snd" id="hm" aria-label="startscherm"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2L1 12h3v10h6v-6h4v6h6V12h3z"/></svg></button><h1>cijfers</h1><div id="chip"></div><div id="side"><button type="button" id="fs"></button><button class="snd" id="rot"></button><svg class="shp" width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="none" stroke="#09b9bb" stroke-width="5"/><rect x="26" y="5" width="14" height="14" fill="#056181"/><path d="M46 20a9 9 0 0 1 18 0z" fill="#e06025"/></svg></div></header>
 <p id="turn">Draai je toestel een kwartslag.</p>
 <div class="menu" id="md"></div>
 <div id="start"><div class="pt"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4L5 24h10v28h10V24h10z" fill="#82ccb1" stroke="#82ccb1" stroke-width="4" stroke-linejoin="round"/></svg><span>kies je oefening</span></div><div class="ill" id="ill"><img class="ico" src="icon-512.png" alt=""></div><div class="fbkw"><a class="fbk" href="mailto:leraarjos1961@gmail.com?subject=feedback%20cijfers%20leren" aria-label="feedback sturen"><img class="fbav" src="avatar-mono.png" alt="" width="30" height="30"><img class="fbmail" src="email-fbk.png" alt="leraarjos1961@gmail.com"></a></div></div>
