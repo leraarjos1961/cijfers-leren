@@ -330,6 +330,12 @@ function gen(){let x;do{x=g1()}while(last&&key(x)==key(last));return last=x}
 function finish(ok,extra,el){done=true;total++;if(ok)good++;const fb=$("fb");fb.className="fb "+(ok?"ok":"no");
  fb.textContent=ok?"\u2713 Juist.":"Niet juist. "+(extra||"");beep(ok);fx(ok,el);score();$("next").classList.remove("hide");$("next").focus()}
 function addChk(o,fn){const b=document.createElement("button");b.className="act chk";b.textContent="controleer";b.onclick=()=>{if(!done)fn(b)};o.appendChild(b);return b}
+function stopBijStilte(st,mr,ac){try{const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);
+ const d=new Float32Array(1024);let top=0,sprak=false,stil=0,tel=0;
+ const iv=setInterval(()=>{if(mr.state!="recording"){clearInterval(iv);ac.close();return}
+  an.getFloatTimeDomainData(d);const v=Math.sqrt(d.reduce((a,x)=>a+x*x,0)/d.length);tel++;
+  if(v>.02&&v>top*.25){sprak=true;stil=0;top=Math.max(top,v)}else stil++;
+  if(sprak?stil>=12:tel>=50)mr.stop()},100)}catch(e){}}
 function lezen(n){$("q").innerHTML=bigHtml(n);
  $("ask").textContent="Lees het getal.";const o=$("opts");
  o.innerHTML=`<div class="rec"><button class="rb" id="rb" aria-label="opnemen">${REC}</button></div>`;
@@ -341,14 +347,14 @@ function lezen(n){$("q").innerHTML=bigHtml(n);
   done=true;$("next").classList.remove("hide");lees()}
  function eigen(blob){if(!rb.isConnected)return;const url=URL.createObjectURL(blob),a=new Audio(url);R.a=a;let klaar=false;
   const dan=()=>{if(klaar)return;klaar=true;URL.revokeObjectURL(url);antwoord()};a.onended=a.onerror=dan;a.play().catch(dan)}
- rb.onclick=async()=>{if(busy)return;if(R.a)R.a.pause();
+ rb.onclick=async()=>{if(busy)return;if(R.a)R.a.pause();let ac=null;if(lvl<=2&&!(R.mr&&R.mr.state=="recording"))try{ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
   if(R.mr&&R.mr.state=="recording"){R.mr.stop();return}
   busy=true;try{speechSynthesis.cancel()}catch(e){}
   try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
    if(!rb.isConnected){st.getTracks().forEach(x=>x.stop());return}
    const mr=new MediaRecorder(st),ch=[];R.mr=mr;mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
    mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearTimeout(R.t);ui(false);if(lvl<=2&&ch.length)eigen(new Blob(ch,{type:mr.mimeType||"audio/mp4"}));else setTimeout(antwoord,500)};
-   mr.start();ui(true);R.t=setTimeout(()=>{if(mr.state=="recording")mr.stop()},10000)}
+   mr.start();ui(true);if(ac)stopBijStilte(st,mr,ac);R.t=setTimeout(()=>{if(mr.state=="recording")mr.stop()},10000)}
   catch(e){if(rb.isConnected){$("fb").className="fb no";$("fb").textContent="De microfoon werkt niet.";antwoord()}}
   finally{busy=false}}
  if(SRA)SRA.abort();
