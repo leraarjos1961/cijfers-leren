@@ -339,17 +339,20 @@ function lezen(n){$("q").innerHTML=bigHtml(n);
  function antwoord(){if(!rb.isConnected)return;if(!o.querySelector(".fix")){const d=document.createElement("div");d.className="fix";
    d.innerHTML=`${bigHtml(n,1)}<button class="ic" aria-label="Luister">${EAR}</button>`;o.appendChild(d);d.querySelector("button").onclick=lees}
   done=true;$("next").classList.remove("hide");lees()}
- rb.onclick=async()=>{if(busy)return;
+ function eigen(blob){if(!rb.isConnected)return;const url=URL.createObjectURL(blob),a=new Audio(url);R.a=a;let klaar=false;
+  const dan=()=>{if(klaar)return;klaar=true;URL.revokeObjectURL(url);antwoord()};a.onended=a.onerror=dan;a.play().catch(dan)}
+ rb.onclick=async()=>{if(busy)return;if(R.a)R.a.pause();
   if(R.mr&&R.mr.state=="recording"){R.mr.stop();return}
   busy=true;try{speechSynthesis.cancel()}catch(e){}
   try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
    if(!rb.isConnected){st.getTracks().forEach(x=>x.stop());return}
-   const mr=new MediaRecorder(st);R.mr=mr;
-   mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearTimeout(R.t);ui(false);setTimeout(antwoord,500)};
+   const mr=new MediaRecorder(st),ch=[];R.mr=mr;mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+   mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearTimeout(R.t);ui(false);if(lvl<=2&&ch.length)eigen(new Blob(ch,{type:mr.mimeType||"audio/mp4"}));else setTimeout(antwoord,500)};
    mr.start();ui(true);R.t=setTimeout(()=>{if(mr.state=="recording")mr.stop()},10000)}
   catch(e){if(rb.isConnected){$("fb").className="fb no";$("fb").textContent="De microfoon werkt niet.";antwoord()}}
   finally{busy=false}}
- luister(rb,ui,antwoord,s=>goedGetal(n,s),lvl>=5,()=>spoken(n));
+ if(SRA)SRA.abort();
+ if(lvl>2)luister(rb,ui,antwoord,s=>goedGetal(n,s),lvl>=5,()=>spoken(n));
 }
 function zegGetal(n){stopTel();const id=beurt,d=lvl==5?spoken(n).split(", "):[spoken(n)],r=lvl==5?.4:.5,
  een=eind=>d.map((t,j)=>[t,j<d.length-1?600:eind,r]),l=[...een(1200),["ik herhaal",900,.8],...een(0)];let i=0;
