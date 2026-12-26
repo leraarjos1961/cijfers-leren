@@ -223,6 +223,13 @@ h1{margin:0;flex:0 1 auto}
 @media(max-width:430px){.inex #side .shp{width:42px;height:16px}.inex #chip{padding:0 5px;gap:4px;font-size:.72rem}.inex #chip svg{width:26px!important}}
 /* zeer smal scherm */
 @media(max-width:340px){.inex #side .shp{display:none}}
+
+/* avatar helemaal onderaan op het startscherm */
+body:has(#start:not(.hide)){padding-bottom:env(safe-area-inset-bottom)}
+body:has(#start:not(.hide)) main{display:flex;flex-direction:column;min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#start:not(.hide){flex:1 0 auto;min-height:0}
+#start .fbkw{margin-top:auto;padding-bottom:5px}
+@media(orientation:landscape) and (min-width:1400px) and (min-height:750px){body.wide:has(#start:not(.hide)) main{min-height:calc(100dvh/1.3)}}
 </style>
 </head>
 <body>
@@ -377,7 +384,7 @@ function schrijven(n){const dc=n.dec!==undefined;$("q").innerHTML=`<button class
 /* telefoonnummers */
 const ZONE=["011","013","014","015","016","050","051","052","053","054","055","056","057","058","059","089"];
 const GSM=["0468","0470","0471","0472","0473","0474","0475","0476","0477","0478","0479","0484","0485","0486","0487","0488","0489","0491","0492","0493","0494","0495","0496","0497","0498","0499"];
-const TEMPO=[[.6,1100],[.85,400],[.6,1100],[.85,400],[1.35,0]];
+const TEMPO=[[.6,1100],[.85,400],[.6,1100],[.85,400],[1.1,0]];
 const cijfers=s=>[...s].map(c=>U[+c]);
 const paren=s=>s.match(/\d\d/g).flatMap(p=>p[0]=="0"?cijfers(p):[w99(+p,1)]);
 function genTel(){const gsm=Math.random()<.5,kop=pick(gsm?GSM:ZONE);let rest="";for(let i=0;i<6;i++)rest+=rnd(10);return {gsm,kop,rest,n:kop+rest,toon:kop+" "+rest.match(/\d\d/g).join(" ")}}
